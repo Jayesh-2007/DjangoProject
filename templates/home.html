@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Home Page</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Website</h1>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    {% comment %} <img href="{% static 'images/spidarMan.jpg' %}" height="100" width="100"/> {% endcomment %}
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>sr.no</th>
+                <th>fName</th>
+                <th>lName</th>
+                <th>Designation</th>
+                <th>button</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for e in emp %}
+            <tr>
+                <td>{{ e.first_name }}</td>
+                <td>{{ e.last_name }}</td>
+                <td>{{ e.destination }}</td>
+                <td><a href="{% url 'employee_detail' e.pk %}">view</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <footer>
+        <p>&copy; 2026 Website</p>
+    </footer>
+
+</body>
+</html>

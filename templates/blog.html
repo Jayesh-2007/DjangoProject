@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Home Page</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}"/>
+    {% comment %} <img src="{% static 'images/spidarMan.jpg' %}" /> {% endcomment %}
+</head>
+<body>
+    <h1>Blog Posts</h1>
+    {% for post in posts %}
+        <article>
+            <td><a href="{% url 'post_detail' post.pk %}">view</a></td>
+            <h2>{{ post.title }}</h2>
+            <p><small>By {{ post.author }} on {{ post.created_at }}</small></p>
+            <p>{{ post.content|truncatewords:30 }}</p>
+        </article>
+    {% endfor %}
+</body>
+</html>

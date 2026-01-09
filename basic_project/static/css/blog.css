@@ -1,0 +1,60 @@
+/* --- Global Styles & Reset --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 800px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1 {
+    color: #0056b3;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* --- Article Styles --- */
+article {
+    background: #fff;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    color: #333;
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+/* --- Metadata Styles (Author/Date) --- */
+small {
+    color: #777;
+    display: block; /* Ensures it sits on its own line */
+    margin-bottom: 15px;
+    border-left: 3px solid #0056b3;
+    padding-left: 10px;
+    font-style: italic;
+}
+
+/* --- Optional: Image Styling if you uncomment the HTML line --- */
+/* 
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+*/

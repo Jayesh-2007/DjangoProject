@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Home Page</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}"/>
+</head>
+<body>
+    <main class="post-container">
+        <header class="post-header">
+            <!-- Extracting ID and Title -->
+            <h1 class="post-title">{{ post.title }}</h1>
+            
+            <!-- Extracting Author and Formatted Date -->
+            <div class="post-meta">
+                Published by <strong>{{ post.author.username }}</strong> 
+                on {{ post.created_at|date:"F j, Y" }}
+            </div>
+        </header>
+
+        <img src="{{post.photo.url}}" alt="post image">
+
+        <!-- Extracting Full Content with line break preservation -->
+        <article class="post-content">
+            {{ post.content|linebreaks }}
+        </article>
+
+        <a href="{% url 'blog' %}">back to home</a>
+    </main>
+    
+</body>
+</html>
